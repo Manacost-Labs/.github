@@ -2,12 +2,12 @@
   <img src="./assets/manacost-labs-banner.svg" width="100%" alt="Manacost Labs — сайты, аналитика и инструменты для сообщества Hearthstone" />
 </p>
 
-<h3 align="center">Делаем Hearthstone понятнее с 2013 года</h3>
+<p align="center">Делаем Hearthstone понятнее с 2013 года</p>
 
 <p align="center">
-  <a href="https://t.me/manacost_ru"><img src="https://img.shields.io/badge/Telegram-1F8F8A?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram-канал" /></a>
-  <a href="https://t.me/manacostchat"><img src="https://img.shields.io/badge/%D0%A7%D0%B0%D1%82-0F2A2D?style=for-the-badge&logo=telegram&logoColor=white" alt="Чат" /></a>
-  <a href="https://boosty.to/kolodahearthstone"><img src="https://img.shields.io/badge/Boosty-F15F2C?style=for-the-badge&logo=boosty&logoColor=white" alt="Boosty" /></a>
+  <a href="https://t.me/manacost_ru"><img src="https://img.shields.io/badge/Telegram-000000?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram-канал" /></a>
+  <a href="https://t.me/manacostchat"><img src="https://img.shields.io/badge/%D0%A7%D0%B0%D1%82-000000?style=for-the-badge&logo=telegram&logoColor=white" alt="Чат" /></a>
+  <a href="https://boosty.to/kolodahearthstone"><img src="https://img.shields.io/badge/Boosty-000000?style=for-the-badge&logo=boosty&logoColor=white" alt="Boosty" /></a>
 </p>
 <br />
 

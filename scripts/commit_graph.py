@@ -99,8 +99,8 @@ def render(daily, per_repo, today):
         (str(best), plural(best, "день подряд", "дня подряд", "дней подряд")),
     ]
     stat_svg = "".join(
-        f'<text x="{64 + i * 400}" y="196" font-size="72" font-weight="800" fill="#ffffff">{v}</text>'
-        f'<text x="{68 + i * 400}" y="238" font-size="28" fill="#c9dcdd">{label}</text>'
+        f'<text x="{64 + i * 400}" y="196" font-size="72" font-weight="600" fill="#ffffff">{v}</text>'
+        f'<text x="{68 + i * 400}" y="238" font-size="28" fill="#a1a1a1">{label}</text>'
         for i, (v, label) in enumerate(stats)
     )
 
@@ -113,30 +113,28 @@ def render(daily, per_repo, today):
         fill = "url(#barNow)" if i == 11 else "url(#bar)"
         tip = f"{MONTHS[month]} {year}: {n}"
         if n:
-            bars.append(f'<rect x="{x}" y="{base - h}" width="{width}" height="{h}" rx="10" fill="{fill}"{' stroke="#4fd8cc" stroke-width="2" stroke-dasharray="6 5"' if i == 11 else ''}><title>{tip}</title></rect>')
+            bars.append(f'<rect x="{x}" y="{base - h}" width="{width}" height="{h}" rx="4" fill="{fill}"{' stroke="#8f8f8f" stroke-width="2" stroke-dasharray="6 5"' if i == 11 else ''}><title>{tip}</title></rect>')
             bars.append(f'<text x="{x + width / 2}" y="{base - h - 14}" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">{n}</text>')
         else:
-            bars.append(f'<rect x="{x}" y="{base - 4}" width="{width}" height="4" rx="2" fill="#24393d"><title>{tip}</title></rect>')
-        bars.append(f'<text x="{x + width / 2}" y="{base + 42}" text-anchor="middle" font-size="26" fill="#c9dcdd">{MONTHS[month]}</text>')
+            bars.append(f'<rect x="{x}" y="{base - 4}" width="{width}" height="4" rx="2" fill="#1f1f1f"><title>{tip}</title></rect>')
+        bars.append(f'<text x="{x + width / 2}" y="{base + 42}" text-anchor="middle" font-size="26" fill="#a1a1a1">{MONTHS[month]}</text>')
 
     period = f"{MONTHS[months[0][1]]} {months[0][0]} — {MONTHS[months[-1][1]]} {months[-1][0]}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" role="img" aria-labelledby="t d">
 <title id="t">Активность Manacost Labs</title>
 <desc id="d">Коммиты во всех открытых репозиториях по месяцам, {period}: всего {total}, активных дней {active}.</desc>
 <defs>
-<linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#0d1417"/><stop offset=".55" stop-color="#0a1013"/><stop offset="1" stop-color="#0c2326"/></linearGradient>
-<linearGradient id="bar" x2="0" y2="1"><stop stop-color="#4fd8cc"/><stop offset="1" stop-color="#1f8f8a"/></linearGradient>
-<linearGradient id="barNow" x2="0" y2="1"><stop stop-color="#4fd8cc" stop-opacity=".45"/><stop offset="1" stop-color="#1f8f8a" stop-opacity=".35"/></linearGradient>
+<linearGradient id="bar" x2="0" y2="1"><stop stop-color="#ededed"/><stop offset="1" stop-color="#8f8f8f"/></linearGradient>
+<linearGradient id="barNow" x2="0" y2="1"><stop stop-color="#ededed" stop-opacity=".3"/><stop offset="1" stop-color="#8f8f8f" stop-opacity=".2"/></linearGradient>
 </defs>
-<rect width="1280" height="620" rx="28" fill="url(#bg)"/>
-<rect x="1" y="1" width="1278" height="618" rx="27" fill="none" stroke="#7fe0d6" stroke-opacity=".22" stroke-width="2"/>
+<rect x="1" y="1" width="1278" height="618" rx="16" fill="#000000" stroke="#2e2e2e" stroke-width="2"/>
 <g font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif">
-<text x="64" y="84" font-size="40" font-weight="800" fill="#ffffff">Активность команды</text>
-<text x="1216" y="82" text-anchor="end" font-size="26" fill="#5fe3d6">{period}</text>
+<text x="64" y="84" font-size="40" font-weight="600" fill="#ffffff">Активность команды</text>
+<text x="1216" y="82" text-anchor="end" font-size="26" fill="#8f8f8f">{period}</text>
 {stat_svg}
-<line x1="64" y1="{base}" x2="1216" y2="{base}" stroke="#2c4549" stroke-width="2"/>
+<line x1="64" y1="{base}" x2="1216" y2="{base}" stroke="#2e2e2e" stroke-width="2"/>
 {''.join(bars)}
-<text x="64" y="598" font-size="22" fill="#8fa9ac">Коммиты в открытых репозиториях · обновлено {today.strftime('%d.%m.%Y')}</text>
+<text x="64" y="598" font-size="22" fill="#666666">Коммиты в открытых репозиториях · обновлено {today.strftime('%d.%m.%Y')}</text>
 </g>
 </svg>
 """
