@@ -120,21 +120,21 @@ def render(daily, per_repo, today):
         bars.append(f'<text x="{x + width / 2}" y="{base + 42}" text-anchor="middle" font-size="26" fill="#a1a1a1">{MONTHS[month]}</text>')
 
     period = f"{MONTHS[months[0][1]]} {months[0][0]} — {MONTHS[months[-1][1]]} {months[-1][0]}"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" role="img" aria-labelledby="t d">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1292" height="652" viewBox="-6 -6 1292 652" role="img" aria-labelledby="t d">
 <title id="t">Активность Manacost Labs</title>
 <desc id="d">Коммиты во всех открытых репозиториях по месяцам, {period}: всего {total}, активных дней {active}.</desc>
 <defs>
 <linearGradient id="bar" x2="0" y2="1"><stop stop-color="#ededed"/><stop offset="1" stop-color="#8f8f8f"/></linearGradient>
 <linearGradient id="barNow" x2="0" y2="1"><stop stop-color="#ededed" stop-opacity=".3"/><stop offset="1" stop-color="#8f8f8f" stop-opacity=".2"/></linearGradient>
 </defs>
-<rect x="1" y="1" width="1278" height="618" rx="16" fill="#000000" stroke="#2e2e2e" stroke-width="2"/>
+<rect x="1" y="1" width="1278" height="638" rx="16" fill="#000000" stroke="#2e2e2e" stroke-width="2"/>
 <g font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif">
-<text x="64" y="84" font-size="40" font-weight="600" fill="#ffffff">Активность команды</text>
+<text x="64" y="84" font-size="40" font-weight="600" fill="#ffffff">Коммиты за год</text>
 <text x="1216" y="82" text-anchor="end" font-size="26" fill="#8f8f8f">{period}</text>
 {stat_svg}
 <line x1="64" y1="{base}" x2="1216" y2="{base}" stroke="#2e2e2e" stroke-width="2"/>
 {''.join(bars)}
-<text x="64" y="598" font-size="22" fill="#666666">Коммиты в открытых репозиториях · обновлено {today.strftime('%d.%m.%Y')}</text>
+<text x="64" y="614" font-size="22" fill="#666666">Открытые репозитории · обновлено {today.strftime('%d.%m.%Y')}</text>
 </g>
 </svg>
 """
