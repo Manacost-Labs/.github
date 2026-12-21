@@ -29,5 +29,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add profile/assets/commit-activity.svg
-          git diff --cached --quiet || (git commit -m "Обновить график коммитов в профиле организации за $(date -u +%d.%m.%Y)" && git push)
+          git add profile/assets/commit-activity.svg profile/assets/languages.svg
+          git diff --cached --quiet || (git commit -m "Обновить графики коммитов и языков в профиле организации за $(date -u +%d.%m.%Y)" && git push)

@@ -28,6 +28,7 @@
 
 <p align="center">
   <img src="./assets/commit-activity.svg" width="100%" alt="Активность команды: коммиты во всех открытых репозиториях за год" />
+  <img src="./assets/languages.svg" width="100%" alt="Языки во всех открытых репозиториях" />
 </p>
 
 <p align="center">

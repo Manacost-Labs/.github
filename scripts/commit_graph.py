@@ -140,11 +140,67 @@ def render(daily, per_repo, today):
 """
 
 
+LANG_OUT = OUT.parent / "languages.svg"
+LANG_COLORS = {
+    "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "Python": "#3572a5", "C#": "#178600",
+    "PHP": "#4f5d95", "CSS": "#663399", "HTML": "#e34c26", "Go": "#00add8", "Rust": "#dea584",
+}
+TOP_LANGUAGES = 7
+
+
+def collect_languages():
+    totals = {}
+    for repo in public_repos():
+        _, data = api(f"/repos/{ORG}/{repo}/languages")
+        for name, size in (data or {}).items():
+            totals[name] = totals.get(name, 0) + size
+    return totals
+
+
+def render_languages(totals):
+    ranked = sorted(totals.items(), key=lambda kv: -kv[1])
+    rows = ranked[:TOP_LANGUAGES]
+    rest = sum(size for _, size in ranked[TOP_LANGUAGES:])
+    if rest:
+        rows.append(("Другие", rest))
+    total = sum(size for _, size in rows) or 1
+
+    x, segments, legend = 64.0, [], []
+    for i, (name, size) in enumerate(rows):
+        color = LANG_COLORS.get(name, "#6e6e6e")
+        width = 1152 * size / total
+        share = f"{100 * size / total:.1f}".replace(".", ",")
+        segments.append(f'<rect x="{x:.2f}" y="124" width="{width:.2f}" height="20" fill="{color}"><title>{name}: {share}%</title></rect>')
+        x += width
+        lx, ly = 64 + (i % 4) * 296, 206 + (i // 4) * 52
+        legend.append(
+            f'<circle cx="{lx + 8}" cy="{ly - 8}" r="8" fill="{color}"/>'
+            f'<text x="{lx + 28}" y="{ly}" font-size="26" fill="#ededed">{name} '
+            f'<tspan fill="#8f8f8f">{share}%</tspan></text>'
+        )
+
+    summary = ", ".join(name for name, _ in rows)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1292" height="316" viewBox="-6 -6 1292 316" role="img" aria-labelledby="t d">
+<title id="t">Языки Manacost Labs</title>
+<desc id="d">Доли языков в открытых репозиториях: {summary}.</desc>
+<defs><clipPath id="bar"><rect x="64" y="124" width="1152" height="20" rx="10"/></clipPath></defs>
+<rect x="1" y="1" width="1278" height="302" rx="16" fill="#000000" stroke="#2e2e2e" stroke-width="2"/>
+<g font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif">
+<text x="64" y="80" font-size="40" font-weight="600" fill="#ffffff">Языки</text>
+<text x="1216" y="78" text-anchor="end" font-size="26" fill="#8f8f8f">по объёму кода</text>
+<g clip-path="url(#bar)">{''.join(segments)}</g>
+{''.join(legend)}
+</g>
+</svg>
+"""
+
+
 def main():
     daily, per_repo = collect()
     today = dt.datetime.now(dt.timezone.utc).date()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(render(daily, per_repo, today), encoding="utf-8", newline="\n")
+    LANG_OUT.write_text(render_languages(collect_languages()), encoding="utf-8", newline="\n")
     print(f"{OUT}: {sum(daily.values())} commits, {len(per_repo)} repos")
 
 
