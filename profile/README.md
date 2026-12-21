@@ -14,6 +14,12 @@
   <a href="https://boosty.to/kolodahearthstone">Boosty</a>
 </p>
 
+## Активность
+
+<p align="center">
+  <img src="./assets/commit-activity.svg" width="100%" alt="Активность команды: коммиты во всех открытых репозиториях за год" />
+</p>
+
 ## Проекты
 
 - [HearthPulse](https://github.com/Manacost-Labs/HeartPulse.net) — аналитика Hearthstone
